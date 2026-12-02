@@ -1,0 +1,192 @@
+/* Pantalla Dividida de Inicio (Figma Slide 1) */
+.welcome-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 540px;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.welcome-left {
+  background-color: #1545B5;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.quote-box {
+  background: #FFFFFF;
+  color: var(--text-dark);
+  padding: 32px 28px;
+  border-radius: 8px;
+  border: 4px solid #3B82F6;
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.4;
+  max-width: 380px;
+  margin-bottom: 18px;
+}
+
+.rimay-credit {
+  font-style: italic;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+.welcome-right {
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  gap: 24px;
+}
+
+.welcome-title {
+  font-size: 2.3rem;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+/* Verificación de Estado (Silueta + Panel Lateral) */
+.status-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  height: 100%;
+}
+
+.camera-frame {
+  border: 6px solid var(--success-green);
+  border-radius: 16px;
+  padding: 14px;
+  position: relative;
+  background: #FFFFFF;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.camera-frame.error-border { border-color: var(--danger-red); }
+.camera-frame.low-light { background-color: #CBD5E1; }
+
+.camera-dashed-guide {
+  border: 3px dashed var(--success-green);
+  border-radius: 12px;
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.camera-dashed-guide.yellow-light {
+  border-color: var(--warning-yellow);
+  box-shadow: inset 0 0 28px rgba(234, 179, 8, 0.35);
+}
+
+.glare-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #94A3B8;
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.controls-sidebar {
+  border: 2px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.feedback-alert-box {
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin: 12px 0;
+}
+
+.alert-orange { border: 2px solid var(--orange-cam); color: var(--orange-cam); background: #FFFBEB; }
+.alert-step-back { background: #F59E0B; color: #0F172A; }
+.alert-red { background: var(--danger-red); color: #FFFFFF; }
+.alert-green { background: #1E8449; color: #FFFFFF; }
+.alert-gray { background: #7F8C8D; color: #FFFFFF; }
+
+.hardware-dock {
+  background: #0A0A0A;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.hw-btn {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.hw-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  border: 3px solid transparent;
+}
+
+.hw-icon.cam { border-color: var(--orange-cam); }
+.hw-icon.mic { border-color: #3B82F6; }
+.hw-icon.mic.error { border-color: var(--danger-red); background: #FEE2E2; }
+.hw-icon.light { border-color: var(--warning-yellow); }
+
+/* Selección de Tipo de Módulo */
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 760px;
+  margin: auto;
+}
+
+.role-card {
+  border: 8px solid;
+  border-radius: 16px;
+  padding: 36px 24px;
+  text-align: center;
+  cursor: pointer;
+  background: #FFFFFF;
+  transition: transform 0.2s;
+}
+
+.role-card:hover { transform: translateY(-5px); }
+.role-card.assistant { border-color: #F59E0B; }
+.role-card.user { border-color: #7DD3FC; }
+.role-card h3 { font-size: 1.4rem; margin-bottom: 18px; }

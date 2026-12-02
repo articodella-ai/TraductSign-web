@@ -1,0 +1,109 @@
+.access-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.option-tile {
+  border: 4px solid #3B82F6;
+  border-radius: 16px;
+  padding: 28px 18px;
+  text-align: center;
+  cursor: pointer;
+  background: #FFFFFF;
+  transition: all 0.2s;
+}
+
+.option-tile:hover {
+  background: #EFF6FF;
+  transform: translateY(-4px);
+}
+
+.option-tile .tile-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* Teclado Numérico DNI y Teclado Seguro (HU-005 / HU-013) */
+.dni-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.numpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.num-key {
+  padding: 16px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  border: 2px solid #CBD5E1;
+  border-radius: 10px;
+  background: #F8FAFC;
+  cursor: pointer;
+}
+
+.num-key:hover { background: #E2E8F0; }
+
+/* Módulo Principal de Atención */
+.attention-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 780px;
+  margin: auto;
+}
+
+/* Subtítulos de Alto Contraste y Expandibles (HU-002 / HU-049) */
+.subtitle-banner {
+  background: #0F172A;
+  color: #FACC15;
+  padding: 18px 24px;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.subtitle-banner.expanded {
+  position: fixed;
+  inset: 5%;
+  z-index: 999;
+  font-size: 2.6rem;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.85);
+}
+
+/* Teclado de Pictogramas (Slide 65) */
+.pictogram-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.picto-card {
+  border: 2px solid #94A3B8;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  background: #FFFFFF;
+}
+
+.picto-card:hover { border-color: var(--primary-blue); background: #EFF6FF; }

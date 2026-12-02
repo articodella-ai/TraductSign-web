@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TraductSign — Módulos y Frases Rápidas</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/frases.css">
+  <link rel="stylesheet" href="../css/atencion.css">
+</head>
+<body data-page="frases">
+
+  <header class="ts-header">
+    <a href="index.html" class="ts-logo-box">
+      <img src="../assets/imagenes/traductSign-logo.png" alt="Logo TraductSign" class="ts-logo-img">
+    </a>
+    <div class="ts-status-badges">
+      <span class="badge-pill" id="role-indicator-badge">Modo: Asistente de Ventanilla</span>
+      <button type="button" class="badge-pill" id="btn-voice-mode-toggle" title="Alternar Voz / Teclado (HU-025 / HU-042)">
+        🎙️ Modo Voz: Óptimo
+      </button>
+    </div>
+  </header>
+
+  <div class="ts-subbar" id="frases-subbar">Módulo</div>
+  <div class="ts-breadcrumb-bar hidden" id="frases-breadcrumb">
+    <div class="bc-step-1">Módulo</div>
+    <div class="bc-step-2">Perfil</div>
+    <div class="bc-step-3" id="bc-sector-name">Municipio</div>
+  </div>
+
+  <main class="ts-main">
+    <div class="ts-card-container">
+
+      <!-- VISTA 1: Selector de Categorías/Sectores (se llena desde JS según rol: Asistente o Usuario) -->
+      <section id="view-sectors">
+        <div class="sectors-grid" id="sectors-grid-container"></div>
+      </section>
+
+      <!-- VISTA 2: Frases + Video LSP Real -->
+      <section id="view-sector-phrases" class="hidden">
+        <div class="phrases-workspace">
+          <div>
+            <div class="phrase-buttons-list" id="dynamic-phrases-list"></div>
+
+            <div class="lsp-video-box hidden" id="phrase-video-player" style="margin-top: 18px;">
+              <div style="text-align:center;">
+                <p id="video-phrase-caption" style="font-weight:700; font-size:1.2rem; margin-bottom:10px;">• ¿Qué trámite buscas?</p>
+                <div id="video-pictogram-icon" style="font-size:3rem;">👉📋❓</div>
+              </div>
+              <div>
+                <video id="lsp-clip-video" controls autoplay muted loop playsinline class="lsp-video-player">
+                  <source id="lsp-clip-source" src="/assets/videos/Munici-tipoTram.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:center;">
+            <div id="sidebar-sector-card" class="sector-card sector-municipio" style="cursor:default;">
+              <h3 id="sidebar-sector-title">Municipio</h3>
+              <img id="sidebar-sector-img" src="/assets/imagenes/servicios-icon.png" alt="" class="ui-icon-xl" style="margin:10px auto 0; display:block;">
+            </div>
+            <div id="active-phrase-badge" class="hidden" style="margin-top:14px; padding:12px; border-radius:8px; font-weight:700;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 3: Teclado Seguro Bancario -->
+      <section id="view-secure-banking" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 id="bank-op-title">Operación Bancaria — Teclado Seguro</h2>
+          <button type="button" class="badge-pill" style="background:var(--dark-navy);" id="btn-shuffle-keys">
+            🔀 Aleatorizar Teclas (HU-013)
+          </button>
+        </div>
+
+        <div class="dni-layout">
+          <div style="background:#F8FAFC; padding:22px; border-radius:14px; border:2px solid #CBD5E1;">
+            <p id="secure-step-label" style="font-weight:700; margin-bottom:8px;">Paso 1: Ingresa tu PIN de seguridad (4 dígitos)</p>
+            <input type="password" id="secure-input-display" readonly placeholder="****"
+              style="font-size:1.8rem; text-align:center; padding:10px; width:100%; border-radius:10px; border:2px solid #1E293B; margin-bottom:10px;">
+            <p id="secure-feedback" style="color:var(--danger-red); font-weight:700; min-height:22px;"></p>
+
+            <div id="discrete-confirm-box" class="hidden" style="background:#EFF6FF; border:2px solid #2563EB; padding:14px; border-radius:10px; margin-top:10px;">
+              <strong>Confirma la cantidad:</strong>
+              <p id="confirm-summary-text" style="margin:6px 0;">Operación Bancaria: S/ 200.00</p>
+              <div style="display:flex; gap:10px; margin-top:8px;">
+                <button type="button" class="btn-primary" style="background:#16A34A; padding:10px 18px;" id="btn-confirm-tx">Confirmar</button>
+                <button type="button" class="btn-primary" style="background:#DC2626; padding:10px 18px;" id="btn-correct-tx">Corregir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="numpad-grid" id="secure-numpad"></div>
+        </div>
+      </section>
+
+      <div class="ts-bottom-nav">
+        <button type="button" class="nav-action-btn" id="btn-frases-back">
+          <span class="nav-circle back"><img src="/assets/imagenes/botones-navegación/regresar.png" alt=""></span>
+          <span>Regresar</span>
+        </button>
+        <button type="button" class="nav-action-btn" id="btn-frases-home">
+          <span class="nav-circle home"><img src="/assets/imagenes/botones-navegación/inicio.png" alt=""></span>
+          <span>Inicio</span>
+        </button>
+        <button type="button" class="nav-action-btn" onclick="window.location.href='cierre.html'">
+          <span class="nav-circle exit"><img src="/assets/imagenes/botones-navegación/finalizarTramite.png" alt=""></span>
+          <span>Finalizar trámite</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ts-footer">
+    <span>Le recomendamos tener paciencia con el proceso</span>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

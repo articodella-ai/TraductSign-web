@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TraductSign — Cierre y Evaluación</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/cierre.css">
+</head>
+<body data-page="cierre">
+
+  <header class="ts-header">
+    <a href="index.html" class="ts-logo-box">
+      <img src="../assets/imagenes/traductSign-logo.png" alt="Logo TraductSign" class="ts-logo-img">
+    </a>
+  </header>
+
+  <div class="ts-subbar" id="cierre-subbar">Limpieza Automática</div>
+
+  <main class="ts-main">
+    <div class="ts-card-container">
+
+      <section class="closure-box" id="view-auto-clean">
+        <button type="button" class="undo-btn" id="btn-undo-close">
+          Deshacer Cierre (<span id="undo-countdown">3</span>s)
+        </button>
+        <img src="../assets/imagenes/graciasLSP-final.png" alt="Gracias en Lengua de Señas Peruana" style="max-height:170px; object-fit:contain;">
+        <h2 style="font-size: 1.9rem;">TraductSign le agradece su cooperación.</h2>
+        <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-blue);">¡Gracias!</p>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Borrando historial y credenciales de ventanilla... (Haz clic en cualquier parte para continuar a la encuesta)
+        </p>
+      </section>
+
+      <section class="closure-box hidden" id="view-survey">
+        <div style="background:#DCFCE7; color:#166534; padding:8px 18px; border-radius:20px; font-weight:700; display:inline-flex; align-items:center; gap:8px;">
+          <img src="../assets/imagenes/bien-icon.png" alt="" class="ui-icon-img"> Limpieza Automática Completada — Datos Borrados
+        </div>
+        <h2 style="font-size: 1.7rem;">TraductSign le agradece su visita</h2>
+        <p style="color: var(--text-muted);">
+          Su historial y número de DNI han sido eliminados del módulo. ¿Cómo fue su experiencia hoy? (Opcional)
+        </p>
+
+        <div class="stars-row" id="survey-stars" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas">
+          <span class="star-item active" data-val="1">★</span>
+          <span class="star-item active" data-val="2">★</span>
+          <span class="star-item active" data-val="3">★</span>
+          <span class="star-item active" data-val="4">★</span>
+          <span class="star-item active" data-val="5">★</span>
+        </div>
+
+        <div class="reasons-row" id="survey-reasons">
+          <button type="button" class="reason-chip selected">Atención Rápida</button>
+          <button type="button" class="reason-chip">Precisión de Señas</button>
+          <button type="button" class="reason-chip">Amabilidad</button>
+        </div>
+
+        <div style="display:flex; gap:14px; margin-top:12px;">
+          <button type="button" class="btn-primary" style="background:#64748B;" id="btn-skip-survey">Omitir</button>
+          <button type="button" class="btn-primary" id="btn-submit-survey">Enviar Calificación y Volver al Inicio →</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="ts-footer">
+    <span>Le recomendamos tener paciencia con el proceso</span>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TraductSign — Atención al Usuario</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/atencion.css">
+</head>
+<body data-page="atencion">
+
+  <header class="ts-header">
+    <a href="index.html" class="ts-logo-box">
+      <img src="../assets/imagenes/traductSign-logo.png" alt="Logo TraductSign" class="ts-logo-img">
+    </a>
+    <div class="ts-status-badges">
+      <span class="badge-pill" id="region-badge">
+        <img src="../assets/imagenes/idiomas-icon.png" alt="" class="ui-icon-img"> LSP: Lima
+      </span>
+      <button type="button" class="badge-pill" id="btn-open-profile" title="Ver o editar Perfil de Usuario">
+        <img src="../assets/imagenes/pérfil-usuario.png" alt="" class="ui-icon-img"> Perfil
+      </button>
+      <button type="button" class="badge-pill" id="btn-privacy-shield" title="Activar difuminado de privacidad (HU-036)">
+        👁️‍🗨️ Privacidad
+      </button>
+      <button type="button" class="badge-pill" id="btn-human-interpreter" style="background:#DC2626;" title="Solicitar Intérprete Humano (HU-019)">
+        🆘 Intérprete Humano
+      </button>
+    </div>
+  </header>
+
+  <div class="ts-subbar" id="user-subbar">Tutorial</div>
+
+  <main class="ts-main">
+    <div class="ts-card-container" id="user-workspace">
+
+      <!-- 1. TUTORIAL INTERACTIVO LSP (HU-023) -->
+      <section id="sec-tutorial" style="text-align: center; margin: auto;">
+        <div id="tut-step-badge" style="font-weight: 700; color: var(--primary-blue); margin-bottom: 10px;">Paso 1 de 4</div>
+        <img id="tut-visual-img" src="../assets/imagenes/lsp-icon.png" alt="Guía tutorial LSP" class="ui-icon-xl" style="margin-bottom:12px;">
+        <h2 id="tut-title" style="font-size: 1.8rem; margin-bottom: 8px;">Inicie el tutorial en LSP</h2>
+        <p id="tut-desc" style="color: var(--text-muted); max-width: 520px; margin: 0 auto 24px;">
+          Aprende de forma visual cómo ingresar con DNI o QR, usar la cámara de señas y confirmar tus trámites.
+        </p>
+        <div style="display: flex; gap: 14px; justify-content: center;">
+          <button type="button" class="btn-primary" style="background:#64748B;" id="btn-tut-skip">Saltar</button>
+          <button type="button" class="btn-primary" id="btn-tut-next">Iniciar</button>
+        </div>
+      </section>
+
+      <!-- 2. BIENVENIDA / MÉTODO DE ACCESO -->
+      <section id="sec-access-methods" class="hidden">
+        <h2 style="text-align: center; margin-bottom: 16px;">Selecciona cómo deseas identificarte</h2>
+        <div class="access-grid">
+          <div class="option-tile" id="opt-dni" role="button" tabindex="0">
+            <img src="../assets/imagenes/tutorial/tarjeta-ModDNI.png" alt="" class="ui-icon-lg" style="margin:0 auto 10px; display:block;">
+            <h3>Ingresar con DNI</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Teclado numérico con guía LSP</p>
+          </div>
+          <div class="option-tile" id="opt-visual" role="button" tabindex="0">
+            <img src="../assets/imagenes/pérfil-usuario.png" alt="" class="ui-icon-lg" style="margin:0 auto 10px; display:block;">
+            <h3>Escaneo Visual</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Reconocimiento rápido en ventanilla</p>
+          </div>
+          <div class="option-tile" id="opt-qr" role="button" tabindex="0">
+            <img src="../assets/imagenes/tutorial/tarjeta-modQR.png" alt="" class="ui-icon-lg" style="margin:0 auto 10px; display:block;">
+            <h3>Escanear QR</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem;">Vincula tu celular al instante</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2A. INGRESO DE DNI CON VIDEO LSP (HU-005) -->
+      <section id="sec-dni-form" class="hidden">
+        <div class="dni-layout">
+          <div style="background:#F1F5F9; padding:18px; border-radius:14px;">
+            <video controls autoplay muted loop playsinline style="width:100%; max-height:190px; border-radius:10px; margin-bottom:12px; background:#000;">
+              <source src="../assets/videos/TuDNI-Video.mp4" type="video/mp4">
+            </video>
+            <p style="font-weight:700; margin-bottom:6px;">Guía en LSP: “Tu DNI, por favor”</p>
+            <ul style="padding-left: 20px; line-height: 1.6; font-size:0.92rem;">
+              <li>Solo 8 dígitos</li>
+              <li>Debe ser su DNI original</li>
+              <li>El sistema le avisará si tiene algún error en rojo</li>
+            </ul>
+          </div>
+          <div style="text-align: center;">
+            <label for="dni-display" style="font-weight:700; font-size:1.2rem;">DNI:</label>
+            <input type="text" id="dni-display" readonly placeholder="________"
+              style="font-size:1.6rem; text-align:center; padding:10px; width:240px; margin:10px auto 14px; display:block; border:3px solid #1E293B; border-radius:10px;">
+            <p id="dni-error-msg" style="color:var(--danger-red); font-weight:700; min-height:24px; margin-bottom:10px;"></p>
+            <div class="numpad-grid" id="dni-numpad"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2B. ESCANEO QR DINÁMICO (HU-007) -->
+      <section id="sec-qr-login" class="hidden" style="text-align:center; margin:auto;">
+        <h2 id="qr-status-title" style="margin-bottom:12px;">Escanea el código QR desde tu celular</h2>
+        <div id="qr-box" style="width:190px; height:190px; margin:16px auto; border:6px solid var(--dark-navy); border-radius:16px; display:flex; align-items:center; justify-content:center; background:#F8FAFC;">
+          <img src="../assets/imagenes/tutorial/tarjeta-modQR.png" alt="Código QR" class="ui-icon-xl">
+        </div>
+        <p id="qr-timer-text" style="color:var(--text-muted); margin-bottom:18px;">Código válido por 03:00 min</p>
+        <div style="display:flex; gap:12px; justify-content:center;">
+          <button type="button" class="btn-primary" id="btn-qr-success">Simular Escaneo Exitoso</button>
+          <button type="button" class="btn-primary" style="background:#D97706;" id="btn-qr-expire">Simular QR Caducado</button>
+        </div>
+      </section>
+
+      <!-- 3. MÓDULO DE ATENCIÓN PRINCIPAL -->
+      <section id="sec-attention-hub" class="hidden">
+        <div class="attention-hub-grid">
+          <div class="option-tile" id="hub-atencion-lsp" role="button" tabindex="0">
+            <img src="../assets/imagenes/lsp-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Atención LSP</h3>
+            <p style="color:var(--text-muted);">Cámara en vivo, Frases de Usuario y Pictogramas</p>
+          </div>
+          <div class="option-tile" id="hub-mis-tramites" role="button" tabindex="0">
+            <img src="../assets/imagenes/trámites-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Mis trámites</h3>
+            <p style="color:var(--text-muted);">Tickets preferenciales, Comprobantes e Historial</p>
+          </div>
+          <div class="option-tile" id="hub-ayuda" role="button" tabindex="0">
+            <img src="../assets/imagenes/ayuda-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Ayuda y Preguntas Frecuentes</h3>
+            <p style="color:var(--text-muted);">Tutorial LSP, Contactos y Preguntas frecuentes</p>
+          </div>
+          <div class="option-tile" id="hub-config" role="button" tabindex="0">
+            <img src="../assets/imagenes/config-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Configuración y Perfil</h3>
+            <p style="color:var(--text-muted);">Perfil de usuario, Texto, Contraste y Región LSP</p>
+          </div>
+        </div>
+
+        <div class="subtitle-banner" id="live-subtitle-banner" aria-live="polite">
+          <span id="subtitle-text">Ventanilla 04: “Bienvenido, ¿en qué trámite puedo ayudarle hoy?”</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="badge-pill" id="btn-repeat-phrase" title="Repetir última frase (HU-047)">🔁 Repetir</button>
+            <button type="button" class="badge-pill" id="btn-expand-subtitles" title="Expandir subtítulos (HU-049)">⛶ Expandir</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3A. ATENCIÓN LSP (Cámara + Frases de Usuario: Banco, Servicios, Hospital + Pictogramas) -->
+      <section id="sec-lsp-modes" class="hidden">
+        <div class="access-grid">
+          <div class="option-tile" id="mode-lsp-camera">
+            <img src="../assets/imagenes/Inicio-VerifiEstado/cámara-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Cámara LSP</h3>
+            <p>Traducción de señas en tiempo real</p>
+          </div>
+          <div class="option-tile" onclick="window.location.href='frases.html?role=usuario'">
+            <img src="../assets/imagenes/lsp-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Frases rápidas</h3>
+            <p>Banco, Servicios y Hospital</p>
+          </div>
+          <div class="option-tile" id="mode-lsp-pictograms">
+            <img src="../assets/imagenes/tecla-pictogram-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Teclado Pictogramas</h3>
+            <p>Construye tu oración tocando iconos</p>
+          </div>
+        </div>
+
+        <div id="subview-camera-live" class="hidden" style="margin-top:16px; border:3px solid var(--success-green); border-radius:14px; padding:18px; text-align:center;">
+          <h3 id="cam-live-status" style="color:var(--success-green);">✅ Posición válida — Capturando 24 fps + Facial Mesh</h3>
+          <p id="translated-sign-output" style="font-size:1.3rem; font-weight:700; margin:14px 0; color:var(--dark-navy);">
+            Traducción al cajero: “Solicito información sobre mi trámite”
+          </p>
+          <div style="display:flex; gap:10px; justify-content:center;">
+            <button type="button" class="btn-primary" id="btn-sim-sign">Simular Seña LSP</button>
+            <button type="button" class="btn-primary" style="background:#DC2626;" id="btn-sim-bad-pos">Simular Mala Posición</button>
+          </div>
+        </div>
+
+        <div id="subview-pictograms" class="hidden" style="margin-top:16px;">
+          <div style="background:#F1F5F9; padding:14px; border-radius:10px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+            <strong>Tu frase: <span id="picto-sentence" style="color:var(--primary-blue);">Yo</span></strong>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="badge-pill" style="background:#64748B;" id="btn-clear-picto">Limpiar</button>
+              <button type="button" class="btn-primary" style="padding:8px 16px; font-size:0.95rem;" id="btn-send-picto">Traducir oración</button>
+            </div>
+          </div>
+          <div class="pictogram-grid">
+            <div class="picto-card" data-word="necesito">
+              <img src="../assets/imagenes/teclado-pictograma/necesito-tarjeta.png" alt="Necesito" class="ui-icon-lg"><br><strong>Necesito</strong>
+            </div>
+            <div class="picto-card" data-word="ayuda">
+              <img src="../assets/imagenes/teclado-pictograma/ayuda-tarjeta.png" alt="Ayuda" class="ui-icon-lg"><br><strong>Ayuda</strong>
+            </div>
+            <div class="picto-card" data-word="retiro">
+              <img src="../assets/imagenes/teclado-pictograma/retiro-tarjeta.png" alt="Retiro" class="ui-icon-lg"><br><strong>Retiro</strong>
+            </div>
+            <div class="picto-card" data-word="documento">
+              <img src="../assets/imagenes/teclado-pictograma/documentot-tarjeta.png" alt="Documento" class="ui-icon-lg"><br><strong>Documento</strong>
+            </div>
+            <div class="picto-card" data-word="en ventanilla">
+              <img src="../assets/imagenes/teclado-pictograma/ventanilla-tarjeta.png" alt="Ventanilla" class="ui-icon-lg"><br><strong>Ventanilla</strong>
+            </div>
+            <div class="picto-card" data-word="consulta">
+              <img src="../assets/imagenes/teclado-pictograma/consulta-tarjeta.png" alt="Consulta" class="ui-icon-lg"><br><strong>Consulta</strong>
+            </div>
+            <div class="picto-card" data-word="cita">
+              <img src="../assets/imagenes/teclado-pictograma/cita-tarjeta.png" alt="Cita" class="ui-icon-lg"><br><strong>Cita</strong>
+            </div>
+            <div class="picto-card" data-word="yo">
+              <img src="../assets/imagenes/teclado-pictograma/yo-tarjeta.png" alt="Yo" class="ui-icon-lg"><br><strong>Yo</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3B. MIS TRÁMITES -->
+      <section id="sec-mis-tramites" class="hidden">
+        <div class="access-grid">
+          <div class="option-tile" id="btn-gen-ticket">
+            <span class="tile-icon">🎟️</span>
+            <h3>Tickets</h3>
+            <p>Solicitar ticket preferencial</p>
+          </div>
+          <div class="option-tile" id="btn-show-receipts">
+            <img src="../assets/imagenes/trámites-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Comprobantes</h3>
+            <p>Detalle de última atención</p>
+          </div>
+          <div class="option-tile" id="btn-show-history">
+            <span class="tile-icon">🗂️</span>
+            <h3>Historial</h3>
+            <p>Constancias encriptadas AES-256</p>
+          </div>
+        </div>
+        <div id="tramites-detail-box" style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:12px; padding:18px; text-align:center;">
+          Selecciona una opción para ver tu ticket preferencial o historial accesible.
+        </div>
+      </section>
+
+      <!-- 3C. AYUDA Y ZONA DE PREGUNTAS FRECUENTES -->
+      <section id="sec-ayuda" class="hidden">
+        <div class="access-grid">
+          <div class="option-tile" id="btn-replay-tutorial">
+            <img src="../assets/imagenes/lsp-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Tutorial LSP</h3>
+            <p>Volver a ver guía de primer uso</p>
+          </div>
+          <div class="option-tile" id="btn-help-contacts">
+            <img src="../assets/imagenes/ayuda-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Contactos</h3>
+            <p>Soporte accesible e interpretación</p>
+          </div>
+          <div class="option-tile" id="btn-help-faq">
+            <span class="tile-icon">💡</span>
+            <h3>Preguntas frecuentes</h3>
+            <p>Ver respuestas rápidas</p>
+          </div>
+        </div>
+
+        <!-- Zona de Preguntas Frecuentes siempre accesible dentro de Ayuda -->
+        <div id="ayuda-detail-box" style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:12px; padding:20px; line-height:1.7;">
+          <h3 style="color:var(--primary-blue); margin-bottom:10px;">Preguntas Frecuentes (FAQ)</h3>
+          <p><strong>1. ¿Cómo ingresar con DNI?</strong> Selecciona “Ingresar con DNI” y digita tus 8 números en el teclado táctil con la guía en LSP.</p>
+          <p><strong>2. ¿Cómo usar el código QR?</strong> Escanea el QR de la pantalla con tu teléfono en menos de 3 minutos; si caduca, solicita uno nuevo.</p>
+          <p><strong>3. ¿Cómo cambiar la variante regional de LSP o mis datos?</strong> Entra a <strong>Configuración y Perfil</strong> para actualizar tu perfil, región, contraste o tamaño de letra.</p>
+          <p><strong>4. ¿Qué pasa al finalizar el trámite?</strong> El sistema limpia automáticamente tus datos y te da 3 segundos para deshacer el cierre si lo necesitas.</p>
+        </div>
+      </section>
+
+      <!-- 3D. CONFIGURACIÓN Y PERFIL DE USUARIO -->
+      <section id="sec-config" class="hidden">
+        <!-- Mini formulario de Perfil de Usuario -->
+        <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:18px; margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="color:var(--primary-blue);">Perfil de Usuario</h3>
+            <span id="profile-saved-status" style="font-weight:700; color:#16A34A;"></span>
+          </div>
+
+          <form id="user-profile-form" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;">
+            <div>
+              <label for="prof-nombre" style="display:block; font-weight:600; margin-bottom:4px;">Nombre</label>
+              <input type="text" id="prof-nombre" placeholder="Ej. Carla" style="width:100%; padding:9px; border:1px solid #94A3B8; border-radius:8px;">
+            </div>
+            <div>
+              <label for="prof-apellidos" style="display:block; font-weight:600; margin-bottom:4px;">Apellidos</label>
+              <input type="text" id="prof-apellidos" placeholder="Ej. Mendoza Rojas" style="width:100%; padding:9px; border:1px solid #94A3B8; border-radius:8px;">
+            </div>
+            <div>
+              <label for="prof-dni" style="display:block; font-weight:600; margin-bottom:4px;">DNI (8 dígitos)</label>
+              <input type="text" id="prof-dni" maxlength="8" placeholder="12345678" style="width:100%; padding:9px; border:1px solid #94A3B8; border-radius:8px;">
+            </div>
+            <div>
+              <label for="prof-pais" style="display:block; font-weight:600; margin-bottom:4px;">País</label>
+              <input type="text" id="prof-pais" value="Perú" style="width:100%; padding:9px; border:1px solid #94A3B8; border-radius:8px;">
+            </div>
+            <div>
+              <label for="prof-region" style="display:block; font-weight:600; margin-bottom:4px;">Región</label>
+              <input type="text" id="prof-region" placeholder="Ej. Lima" style="width:100%; padding:9px; border:1px solid #94A3B8; border-radius:8px;">
+            </div>
+            <div>
+              <label style="display:block; font-weight:600; margin-bottom:4px;">Género</label>
+              <div style="display:flex; gap:10px; align-items:center; padding-top:4px;">
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="radio" name="prof-genero" value="Femenino" id="gen-f">
+                  <img src="../assets/imagenes/mujer-icon.png" alt="" class="ui-icon-img"> Femenino
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="radio" name="prof-genero" value="Masculino" id="gen-m">
+                  <img src="../assets/imagenes/hombre-icon.png" alt="" class="ui-icon-img"> Masculino
+                </label>
+              </div>
+            </div>
+            <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn-primary" style="padding:10px 24px; font-size:1rem;">Guardar Perfil</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Ajustes de accesibilidad -->
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;">
+          <button type="button" class="option-tile" id="cfg-font-size">
+            <img src="../assets/imagenes/tamañoText-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Tamaño del texto</h3>
+            <p>Normal / Grande</p>
+          </button>
+          <button type="button" class="option-tile" id="cfg-contrast">
+            <img src="../assets/imagenes/contrast-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Contraste</h3>
+            <p>Alto Contraste</p>
+          </button>
+          <div class="option-tile">
+            <img src="../assets/imagenes/idiomas-icon.png" alt="" class="ui-icon-lg" style="margin:0 auto 8px; display:block;">
+            <h3>Variante LSP</h3>
+            <select id="select-lsp-region" style="margin-top:8px; padding:6px; border-radius:8px;">
+              <option value="Lima">Lima</option>
+              <option value="Ica">Ica</option>
+              <option value="Arequipa">Arequipa</option>
+              <option value="Cusco">Cusco</option>
+              <option value="Trujillo">Trujillo</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="ts-bottom-nav">
+        <button type="button" class="nav-action-btn" id="btn-user-back">
+          <span class="nav-circle back"><img src="../assets/imagenes/botones-navegación/regresar.png" alt=""></span>
+          <span>Regresar</span>
+        </button>
+        <button type="button" class="nav-action-btn" id="btn-user-home">
+          <span class="nav-circle home"><img src="../assets/imagenes/botones-navegación/inicio.png" alt=""></span>
+          <span>Inicio</span>
+        </button>
+        <button type="button" class="nav-action-btn" onclick="window.location.href='cierre.html'">
+          <span class="nav-circle exit"><img src="../assets/imagenes/botones-navegación/finalizarTramite.png" alt=""></span>
+          <span>Finalizar trámite</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ts-footer">
+    <span>Le recomendamos tener paciencia con el proceso</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
