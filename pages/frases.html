@@ -3,156 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TraductSign — Inicio y Verificación</title>
+  <title>TraductSign — Módulos y Frases Rápidas</title>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/etapa1.css">
+  <link rel="stylesheet" href="../css/frases.css">
+  <link rel="stylesheet" href="../css/atencion.css">
 </head>
-<body data-page="inicio">
+<body data-page="frases">
 
   <header class="ts-header">
-    <a href="index.html" class="ts-logo-box" aria-label="Inicio TraductSign">
+    <a href="index.html" class="ts-logo-box">
       <img src="../assets/imagenes/traductSign-logo.png" alt="Logo TraductSign" class="ts-logo-img">
     </a>
     <div class="ts-status-badges">
-      <button type="button" class="badge-pill" id="btn-toggle-offline" title="Simular pérdida o recuperación de red (HU-017 / HU-048)">
-        🟢 En Línea
-      </button>
-      <button type="button" class="badge-pill" id="btn-toggle-contrast" title="Alternar Alto Contraste">
-        <img src="../assets/imagenes/contrast-icon.png" alt="" class="ui-icon-img"> Contraste
+      <span class="badge-pill" id="role-indicator-badge">Modo: Asistente de Ventanilla</span>
+      <button type="button" class="badge-pill" id="btn-voice-mode-toggle" title="Alternar Voz / Teclado (HU-025 / HU-042)">
+        🎙️ Modo Voz: Óptimo
       </button>
     </div>
   </header>
 
-  <div class="ts-subbar hidden" id="top-subbar">Conexión a internet</div>
+  <div class="ts-subbar" id="frases-subbar">Módulo</div>
+  <div class="ts-breadcrumb-bar hidden" id="frases-breadcrumb">
+    <div class="bc-step-1">Módulo</div>
+    <div class="bc-step-2">Perfil</div>
+    <div class="bc-step-3" id="bc-sector-name">Municipio</div>
+  </div>
 
   <main class="ts-main">
-    <!-- PASO 1: Pantalla Dividida de Bienvenida -->
-    <section class="welcome-split" id="view-welcome" aria-label="Bienvenida TraductSign">
-      <div class="welcome-left">
-        <div class="quote-box">
-          “Tu voz, en tus manos.<br>Comunícate sin barreras, al instante.”
-        </div>
-        <p class="rimay-credit">De parte del equipo de Rimay Group</p>
-      </div>
-      <div class="welcome-right">
-        <img src="../assets/imagenes/Inicio-ConexInter/Bienvenido.png" alt="Saludo de bienvenida" style="max-height:130px; object-fit:contain;">
-        <h1 class="welcome-title">Bienvenido</h1>
-        <button type="button" class="btn-primary" id="btn-start-check">Continuar</button>
-      </div>
-    </section>
+    <div class="ts-card-container">
 
-    <!-- PASO 2: Verificación de Conexión a Internet (HU-048) -->
-    <section class="ts-card-container hidden" id="view-internet" aria-live="polite">
-      <div style="margin: auto; text-align: center; max-width: 480px;">
-        <img id="net-icon-img" src="../assets/imagenes/Inicio-ConexInter/Rehacer-internet.png" alt="Estado de conexión" class="ui-icon-lg" style="margin-bottom:14px;">
-        <h2 id="net-title" style="font-size: 1.6rem; margin-bottom: 8px;">Buscando conexión de internet</h2>
-        <p id="net-desc" style="color: var(--text-muted); margin-bottom: 24px;">Comprobando el acceso a la red.</p>
-        <div style="display: flex; gap: 12px; justify-content: center;">
-          <button type="button" class="btn-primary hidden" id="btn-net-continue">Continuar</button>
-          <button type="button" class="btn-primary" style="background:#D97706;" id="btn-sim-net-fail">Simular caída de red</button>
-          <button type="button" class="btn-primary hidden" id="btn-net-retry">Reintentar</button>
-        </div>
-      </div>
-    </section>
+      <!-- VISTA 1: Selector de Categorías/Sectores (se llena desde JS según rol: Asistente o Usuario) -->
+      <section id="view-sectors">
+        <div class="sectors-grid" id="sectors-grid-container"></div>
+      </section>
 
-    <!-- PASO 3: Verificación de Estado (HU-045, HU-008, HU-020, HU-024) -->
-    <section class="ts-card-container hidden" id="view-hardware">
-      <div class="status-grid">
-        <div class="camera-frame" id="cam-frame">
-          <div class="camera-dashed-guide" id="cam-guide">
-            <button type="button" class="glare-btn" id="btn-sim-glare" title="Simular reflejo en ventanilla">
-              <img src="../assets/imagenes/Inicio-VerifiEstado/Lectura-Clara-icon.png" alt="Control de contraste" class="ui-icon-img">
-            </button>
-            <img id="cam-silhouette-img" src="../assets/imagenes/Inicio-VerifiEstado/PersonFigurine.png" alt="Silueta guía de encuadre" class="silhouette-img">
-            <p id="cam-posture-hint" style="margin-top: 10px; font-weight: 600; color: var(--success-green);">
-              Encuadre óptimo detectado
-            </p>
-          </div>
-        </div>
-
-        <aside class="controls-sidebar">
+      <!-- VISTA 2: Frases + Video LSP Real -->
+      <section id="view-sector-phrases" class="hidden">
+        <div class="phrases-workspace">
           <div>
-            <h2 style="font-size: 1.5rem; margin-bottom: 8px;">Controles de verificación</h2>
-            <p id="controls-instruction" style="color: var(--text-muted); font-size: 0.95rem;">
-              Ajusta la cámara, el micrófono y la iluminación antes de continuar.
-            </p>
+            <div class="phrase-buttons-list" id="dynamic-phrases-list"></div>
 
-            <ul id="selftest-checklist" class="hidden" style="list-style: none; margin-top: 14px; display: grid; gap: 8px; font-weight: 600;">
-              <li><img src="../assets/imagenes/bien-icon.png" alt="" class="ui-icon-img"> Cámara <span style="float:right;">📷</span></li>
-              <li id="chk-mic-item"><img src="../assets/imagenes/incorrecto-icon.png" alt="" class="ui-icon-img"> Micrófono <span style="float:right;">🎙️</span></li>
-              <li><img src="../assets/imagenes/bien-icon.png" alt="" class="ui-icon-img"> Conexión <span style="float:right;">📶</span></li>
-              <li><img src="../assets/imagenes/bien-icon.png" alt="" class="ui-icon-img"> IA <span style="float:right;">✳️</span></li>
-            </ul>
-
-            <div id="dynamic-feedback-card" class="feedback-alert-box alert-orange hidden">
-              Cámara Adaptándose
+            <div class="lsp-video-box hidden" id="phrase-video-player" style="margin-top: 18px;">
+              <div style="text-align:center;">
+                <p id="video-phrase-caption" style="font-weight:700; font-size:1.2rem; margin-bottom:10px;">• ¿Qué trámite buscas?</p>
+                <div id="video-pictogram-icon" style="font-size:3rem;">👉📋❓</div>
+              </div>
+              <div>
+                <video id="lsp-clip-video" controls autoplay muted loop playsinline class="lsp-video-player">
+                  <source id="lsp-clip-source" src="/assets/videos/Munici-tipoTram.mp4" type="video/mp4">
+                </video>
+              </div>
             </div>
           </div>
 
-          <div style="display: flex; flex-direction: column; gap: 12px;">
-            <button type="button" class="btn-primary" style="width: 100%;" id="btn-go-roles">
-              Continuar a Tipo de Módulo →
-            </button>
+          <div style="text-align:center;">
+            <div id="sidebar-sector-card" class="sector-card sector-municipio" style="cursor:default;">
+              <h3 id="sidebar-sector-title">Municipio</h3>
+              <img id="sidebar-sector-img" src="/assets/imagenes/servicios-icon.png" alt="" class="ui-icon-xl" style="margin:10px auto 0; display:block;">
+            </div>
+            <div id="active-phrase-badge" class="hidden" style="margin-top:14px; padding:12px; border-radius:8px; font-weight:700;"></div>
+          </div>
+        </div>
+      </section>
 
-            <div class="hardware-dock">
-              <button type="button" class="hw-btn" id="btn-test-cam">
-                <span class="hw-icon cam">
-                  <img src="../assets/imagenes/Inicio-VerifiEstado/cámara-icon.png" alt="" class="ui-icon-img">
-                </span>
-                <span>Cámara</span>
-              </button>
-              <button type="button" class="hw-btn" id="btn-test-mic">
-                <span class="hw-icon mic" id="mic-icon-badge">
-                  <img src="../assets/imagenes/Inicio-VerifiEstado/microfone-icon.png" alt="" class="ui-icon-img">
-                </span>
-                <span>Micrófono</span>
-              </button>
-              <button type="button" class="hw-btn" id="btn-test-light">
-                <span class="hw-icon light">
-                  <img src="../assets/imagenes/Inicio-VerifiEstado/bonbilla-icon.png" alt="" class="ui-icon-img">
-                </span>
-                <span>Iluminación</span>
-              </button>
+      <!-- VISTA 3: Teclado Seguro Bancario -->
+      <section id="view-secure-banking" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 id="bank-op-title">Operación Bancaria — Teclado Seguro</h2>
+          <button type="button" class="badge-pill" style="background:var(--dark-navy);" id="btn-shuffle-keys">
+            🔀 Aleatorizar Teclas (HU-013)
+          </button>
+        </div>
+
+        <div class="dni-layout">
+          <div style="background:#F8FAFC; padding:22px; border-radius:14px; border:2px solid #CBD5E1;">
+            <p id="secure-step-label" style="font-weight:700; margin-bottom:8px;">Paso 1: Ingresa tu PIN de seguridad (4 dígitos)</p>
+            <input type="password" id="secure-input-display" readonly placeholder="****"
+              style="font-size:1.8rem; text-align:center; padding:10px; width:100%; border-radius:10px; border:2px solid #1E293B; margin-bottom:10px;">
+            <p id="secure-feedback" style="color:var(--danger-red); font-weight:700; min-height:22px;"></p>
+
+            <div id="discrete-confirm-box" class="hidden" style="background:#EFF6FF; border:2px solid #2563EB; padding:14px; border-radius:10px; margin-top:10px;">
+              <strong>Confirma la cantidad:</strong>
+              <p id="confirm-summary-text" style="margin:6px 0;">Operación Bancaria: S/ 200.00</p>
+              <div style="display:flex; gap:10px; margin-top:8px;">
+                <button type="button" class="btn-primary" style="background:#16A34A; padding:10px 18px;" id="btn-confirm-tx">Confirmar</button>
+                <button type="button" class="btn-primary" style="background:#DC2626; padding:10px 18px;" id="btn-correct-tx">Corregir</button>
+              </div>
             </div>
           </div>
-        </aside>
-      </div>
-    </section>
 
-    <!-- PASO 4: Selección de Tipo de Módulo -->
-    <section class="ts-card-container hidden" id="view-roles">
-      <div class="role-grid">
-        <div class="role-card assistant" id="select-assistant" tabindex="0" role="button">
-          <h3>Asistente de<br>ventanilla</h3>
-          <img src="../assets/imagenes/asistente de ventanilla.png" alt="Asistente de ventanilla" class="ui-icon-xl">
+          <div class="numpad-grid" id="secure-numpad"></div>
         </div>
-        <div class="role-card user" id="select-user" tabindex="0" role="button">
-          <h3>Usuario</h3>
-          <img src="../assets/imagenes/usuario.png" alt="Usuario" class="ui-icon-xl">
-        </div>
-      </div>
+      </section>
 
       <div class="ts-bottom-nav">
-        <button type="button" class="nav-action-btn" id="btn-back-to-hw">
-          <span class="nav-circle back"><img src="../assets/imagenes/botones-navegación/regresar.png" alt=""></span>
+        <button type="button" class="nav-action-btn" id="btn-frases-back">
+          <span class="nav-circle back"><img src="/assets/imagenes/botones-navegación/regresar.png" alt=""></span>
           <span>Regresar</span>
         </button>
-        <button type="button" class="nav-action-btn" onclick="window.location.href='index.html'">
-          <span class="nav-circle home"><img src="../assets/imagenes/botones-navegación/inicio.png" alt=""></span>
+        <button type="button" class="nav-action-btn" id="btn-frases-home">
+          <span class="nav-circle home"><img src="/assets/imagenes/botones-navegación/inicio.png" alt=""></span>
           <span>Inicio</span>
         </button>
         <button type="button" class="nav-action-btn" onclick="window.location.href='cierre.html'">
-          <span class="nav-circle exit"><img src="../assets/imagenes/botones-navegación/finalizarTramite.png" alt=""></span>
+          <span class="nav-circle exit"><img src="/assets/imagenes/botones-navegación/finalizarTramite.png" alt=""></span>
           <span>Finalizar trámite</span>
         </button>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="ts-footer">
     <span>Le recomendamos tener paciencia con el proceso</span>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="/js/main.js"></script>
 </body>
 </html>
